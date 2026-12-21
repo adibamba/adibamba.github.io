@@ -143,3 +143,14 @@ h3 { margin: 0 0 0.35rem; font-size: 1.12rem; letter-spacing: -0.01em; }
   .nav.open { display: flex; }
 }
 .section-note { color: var(--muted); margin: -0.75rem 0 1.5rem; }
+
+/* featured project (thesis) */
+.project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: center; }
+.feature-media { display: block; border-radius: calc(var(--radius) - 4px); overflow: hidden; border: 1px solid var(--line); }
+.feature-media img { display: block; width: 100%; height: auto; transition: transform .2s ease; }
+.feature-media:hover img { transform: scale(1.02); }
+.feature-copy h3 { margin-top: 0.2rem; }
+.facts { margin: 0 0 1rem; padding-left: 1.15rem; color: var(--muted); }
+.facts strong { color: var(--ink); }
+.links { margin: 0; }
+@media (max-width: 860px) { .project.featured { grid-template-columns: 1fr; } }

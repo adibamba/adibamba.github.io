@@ -163,18 +163,29 @@
       <h2>Projects</h2>
       <p class="section-note">Selected work in infrastructure as code, Microsoft 365 automation and security. Each entry lists the date, what it does, the stack and the code.</p>
       <div class="grid">
+        <article class="card project featured">
+          <a class="feature-media" href="https://github.com/adibamba/adaptive-edge-vision-thesis#video-5-min" target="_blank" rel="noopener">
+            <img src="assets/thesis_video.jpg" alt="Watch the 5-minute thesis video: learn on the camera, or in the cloud?" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="feature-copy">
+            <p class="meta">2025 – Mar 2027 · MSc thesis · Featured</p>
+            <h3>Energy-aware edge AI: learn on the camera, or in the cloud?</h3>
+            <p>When a surveillance camera's scene changes, should it adapt locally with predictive coding or send the update to a backpropagation service on Azure? I built both ends, a Raspberry Pi 5 as the camera with a USB power meter, and a FastAPI server on an Azure VM, and measured the energy of every learning step.</p>
+            <ul class="facts">
+              <li><strong>3.6 mJ</strong> per local step vs <strong>129–136 mJ</strong> through the cloud: up to 38&times; cheaper</li>
+              <li>Local predictive coding matches backpropagation accuracy over 10 seeds (0.916 vs 0.918)</li>
+              <li>Label-free scene-damage detector with AUROC 0.999–1.000</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li><li>Azure</li><li>Raspberry Pi 5</li></ul>
+            <p class="links"><a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis#video-5-min" target="_blank" rel="noopener">Watch the 5-minute video<span class="sr"> (opens in new tab)</span></a> &nbsp;·&nbsp; <a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">Code and results<span class="sr"> (opens in new tab)</span></a></p>
+          </div>
+        </article>
         <article class="card project">
           <p class="meta">Nov 2025 – Present · Infrastructure as code</p>
           <h3>Automated Secure Landing Zone</h3>
           <p>Terraform baseline for an Azure landing zone: Log Analytics, remote state, a deny-public-IP policy at subscription scope and a Python Azure Function that auto-remediates violations with a managed identity.</p>
           <ul class="tags"><li>Terraform</li><li>Azure Policy</li><li>Azure Functions</li><li>Python</li></ul>
           <a class="more" href="https://github.com/adibamba/Automated-Secure-Landing-Zone-IaC-Focus-" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">2025 – Mar 2027 · MSc thesis, in progress</p>
-          <h3>Edge-to-Cloud Offloading &amp; Azure Inference Pipeline</h3>
-          <p>Distributed edge-to-cloud simulation and benchmarking system with a Python/FastAPI inference service on Microsoft Azure, measuring real-time latency and energy trade-offs.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Azure</li><li>Distributed systems</li></ul>
         </article>
         <article class="card project">
           <p class="meta">Mar 2024 · Infrastructure as code</p>
