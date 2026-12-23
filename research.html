@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Abdoulie A. Jallow</title>
+  <meta name="description" content="Research profile of Abdoulie A. Jallow: energy-aware learning on edge devices, adaptive and resilient networked systems, and cloud identity security. MSc Mathematical Engineering, University of L'Aquila.">
+  <link rel="canonical" href="https://aajallow.live/research.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0E1A2B">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Research profile | Abdoulie A. Jallow">
+  <meta property="og:description" content="When should a resource-limited system adapt by itself, and is it worth the cost? Energy-aware edge AI, measured on a Raspberry Pi 5 and Azure.">
+  <meta property="og:url" content="https://aajallow.live/research.html">
+  <meta property="og:image" content="https://aajallow.live/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXLK780G28"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SXLK780G28');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Abdoulie A. Jallow, home">Abdoulie A. Jallow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/research.html" aria-current="page">Research</a>
+        <a href="/#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-small" href="/assets/Abdoulie_Jallow_Academic_CV.pdf" download>Academic CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-hero">
+      <p class="crumbs"><a href="/">Home</a> / Research</p>
+      <p class="eyebrow">Research profile · open to PhD positions from 2027</p>
+      <h1>When should a system adapt by itself, and is it worth the cost?</h1>
+      <p class="lead">I am a final-stage MSc student in Mathematical Engineering at the University of L'Aquila, with a BEng in Aeronautical Engineering and five years of industry experience running cloud and identity infrastructure. My thesis measures when a resource-limited device should learn locally and when it should rely on a remote server. I want to carry that question into networked systems where links change and onboard computing is limited.</p>
+      <div class="cta">
+        <a class="btn" href="/assets/Abdoulie_Jallow_Academic_CV.pdf" download>Download academic CV</a>
+        <a class="btn btn-ghost" href="/work/edge-ai-thesis.html">Thesis case study</a>
+        <a class="btn btn-ghost" href="mailto:adi13218005155@outlook.com">Email me</a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="interests">
+      <h2>Research interests</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="num">01 · CURRENT</p>
+          <h3>Energy-aware learning at the edge</h3>
+          <p>When a small device should adapt its own model, and when it should hand the work to the cloud. Measured on real hardware, not assumed.</p>
+        </article>
+        <article class="card">
+          <p class="num">02 · NEXT</p>
+          <h3>Adaptive, resilient networked systems</h3>
+          <p>When a node in a changing network, such as a satellite, should react on its own instead of following a plan, and how long it should wait before reacting.</p>
+        </article>
+        <article class="card">
+          <p class="num">03 · FROM INDUSTRY</p>
+          <h3>Security of cloud identity</h3>
+          <p>How identity systems fail and are attacked in practice: hybrid sync, Conditional Access and device trust, from five years of enterprise support.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="thesis">
+      <h2>Current research: MSc thesis</h2>
+      <div class="pair">
+        <div class="prose">
+          <h3>Adaptive Energy-Aware Learning Selection between Predictive Coding and Backpropagation for Edge Vision Surveillance</h3>
+          <p>I built both ends of a learning system: a Raspberry Pi 5 that adapts a small head on a frozen YOLOv8n backbone with predictive coding, and a FastAPI service on an Azure VM that learns with backpropagation. A controller decides where each update runs. I measured the device's energy with a USB power meter over six runs.</p>
+          <ul>
+            <li><strong>3.6 mJ</strong> for a local predictive-coding step against <strong>129–136 mJ</strong> for a cloud step; on-device backpropagation was cheaper still at 1.07 mJ.</li>
+            <li>Predictive coding matched backpropagation accuracy over 10 seeds (0.916 vs 0.918).</li>
+            <li>A per-image free-energy signal was weak (AUROC ≈ 0.6); a test over a 40-image window reached 0.999–1.000.</li>
+            <li>The switching controller helps only where local learning is less accurate, and I report where it brings no gain.</li>
+          </ul>
+          <p class="meta">Experiments completed December 2026 · writing in progress · expected March 2027</p>
+          <p class="links"><a class="more" href="/work/edge-ai-thesis.html">Full case study</a> <a class="more" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">5-minute video</a> <a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">Code and data</a></p>
+        </div>
+        <figure>
+          <img src="/assets/work/energy-per-step.png" alt="Energy of one learning step: 3.6 mJ locally versus 129–136 mJ through the cloud, log scale." width="1600" height="800" loading="lazy">
+          <figcaption>Energy of one learning step, local vs cloud (log scale).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="next">
+      <h2>What I want to study next</h2>
+      <div class="prose">
+        <p>Satellites that carry Internet traffic pass messages to each other over links that come and go. Some change is predictable, because orbits can be calculated; some is not, such as a failed satellite or a traffic surge. A satellite has a small computer and a partial view of the network. If it reacts late, messages are lost; if it reacts to every small change, it wastes energy.</p>
+        <p><strong>My question:</strong> when is it worth it for a node to find a new route by itself, and when should it follow the plan? I would start small, with a simulation comparing four versions of the same network: plan only, a simple local rule, a learning version, and an oracle that knows every failure in advance. The oracle shows the best possible gain. If it is only slightly better than the simple rule, learning cannot help much, and I should say so.</p>
+        <p>My thesis also taught me that one observation is a poor signal that something is wrong, while a window of observations works much better, but a node that waits for more evidence reacts later. I want to measure that trade-off between false alarms and late reactions directly.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="method">
+      <h2>How I work</h2>
+      <div class="cards">
+        <article class="card"><p class="num">MEASURE</p><h3>Real hardware, real numbers</h3><p>I replaced assumed energy constants with power-meter measurements, and kept faulty runs as a labelled pilot only.</p></article>
+        <article class="card"><p class="num">COMPARE</p><h3>Simple baselines and an oracle</h3><p>A method has to beat a blind switcher at equal cost, and an oracle shows how much is possible at all.</p></article>
+        <article class="card"><p class="num">REPORT</p><h3>Negative results included</h3><p>Pre-fixed settings are marked, every run is reported, and code, data and a video are public.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="background">
+      <h2>Background</h2>
+      <div class="grid">
+        <article class="card plain">
+          <p class="meta">2024 – Mar 2027 (expected) · 96 ECTS passed as of Dec 2026</p>
+          <h3>MSc, Mathematical Engineering (LM-44)</h3>
+          <p>University of L'Aquila, Italy. Courses include Modelling and Control of Networked Distributed Systems; Optimisation Models and Algorithms; Kinetic Theory and Stochastic Simulations; Parallel Computing; Data Analytics and Data-Driven Decision; Control Systems.</p>
+        </article>
+        <article class="card plain">
+          <p class="meta">2017 – 2021</p>
+          <h3>BEng, Aeronautical Engineering</h3>
+          <p>Nanjing University of Aeronautics and Astronautics, China. Graduation project on forecasting spare-parts demand for aircraft components (Python, MATLAB). Courses include Flight Dynamics, Control System Engineering and Condition Monitoring.</p>
+        </article>
+        <article class="card plain">
+          <p class="meta">2021 – Present</p>
+          <h3>Industry</h3>
+          <p>Microsoft Premier Support (Wicresoft, Shanghai) and cloud administration: Azure, Microsoft 365 and identity across 50+ enterprise tenants. <a href="/#experience">Experience</a></p>
+        </article>
+        <article class="card plain">
+          <p class="meta">Toolkit</p>
+          <h3>Methods and tools</h3>
+          <p>Python, numpy, YOLOv8, FastAPI, MATLAB, SQL · Azure, Linux, Raspberry Pi · energy measurement, experiment design, statistics, optimisation · English (C2), Mandarin (B2), Italian (A2)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="outputs">
+      <h2>Outputs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Output</th><th>Status</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr><td>MSc thesis</td><td>Experiments complete, writing in progress (2027)</td><td><a href="/work/edge-ai-thesis.html">Case study</a></td></tr>
+            <tr><td>Open code, data and results</td><td>Public, with reproduction steps and decision records</td><td><a href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Narrated thesis video</td><td>5 minutes, with subtitles</td><td><a href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">YouTube</a></td></tr>
+            <tr><td>Technical video series</td><td>4 episodes on hybrid identity</td><td><a href="/work/hybrid-identity-lab.html">Case study</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contact">
+      <h2>Contact</h2>
+      <p class="lead">I am looking for a PhD position starting in 2027 in edge and cloud computing, networked systems or security.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:adi13218005155@outlook.com">adi13218005155@outlook.com</a>
+        <a class="btn btn-ghost" href="/assets/Abdoulie_Jallow_Academic_CV.pdf" download>Academic CV</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdoulie-a-j-339ba4226" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/adibamba" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>&copy; <span id="year">2026</span> Abdoulie A. Jallow · L'Aquila, Italy</p></div></footer>
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

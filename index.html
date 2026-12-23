@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abdoulie A. Jallow | Azure, Microsoft 365 &amp; Security Engineer</title>
-  <meta name="description" content="Abdoulie A. Jallow is an Azure, Microsoft 365 and cloud security engineer in L'Aquila, Italy, with five years of enterprise tenant experience and a growing focus on DevOps and infrastructure as code.">
+  <title>Abdoulie A. Jallow | Cloud Engineer · Azure · Microsoft 365 · Edge AI · Security</title>
+  <meta name="description" content="Abdoulie A. Jallow, cloud engineer in L'Aquila, Italy: five years of Azure and Microsoft 365 for enterprise tenants, and MSc research on energy-aware edge AI measured on a Raspberry Pi 5 and Azure.">
   <link rel="canonical" href="https://aajallow.live/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0E1A2B">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Abdoulie A. Jallow | Azure, Microsoft 365 &amp; Security Engineer">
-  <meta property="og:description" content="Azure, Microsoft 365 and cloud security engineer in L'Aquila, growing into DevOps with Terraform, Bicep and CI/CD.">
+  <meta property="og:title" content="Abdoulie A. Jallow | Cloud Engineer · Azure · Microsoft 365 · Edge AI · Security">
+  <meta property="og:description" content="Five years of Azure and Microsoft 365 for enterprise tenants, plus MSc research that measures when a small device should learn by itself or use the cloud.">
   <meta property="og:url" content="https://aajallow.live/">
-  <meta property="og:image" content="https://aajallow.live/assets/profile.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://aajallow.live/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXLK780G28"></script>
@@ -35,12 +37,17 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Abdoulie A. Jallow",
-    "jobTitle": "Cloud Security Engineer (Azure & Microsoft 365)",
+    "jobTitle": "Cloud Engineer (Azure, Microsoft 365, Edge AI, Security)",
     "url": "https://aajallow.live/",
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Nanjing University of Aeronautics and Astronautics" }
+    ],
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of L'Aquila" },
     "address": { "@type": "PostalAddress", "addressLocality": "L'Aquila", "addressCountry": "IT" },
     "sameAs": [
       "https://www.linkedin.com/in/abdoulie-a-j-339ba4226",
-      "https://github.com/adibamba"
+      "https://github.com/adibamba",
+      "https://www.youtube.com/@CouldFixAAJ"
     ]
   }
   </script>
@@ -50,15 +57,15 @@
 
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Abdoulie A. Jallow, home">Abdoulie A. Jallow</a>
+      <a class="brand" href="/" aria-label="Abdoulie A. Jallow, home">Abdoulie A. Jallow</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" class="nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-small" href="assets/Abdoulie_Jallow_CV.pdf" download>Download CV</a>
+        <a href="/#work">Work</a>
+        <a href="/research.html">Research</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+        <a class="btn btn-small" href="/assets/Abdoulie_Jallow_CV.pdf" download>Download CV</a>
       </nav>
     </div>
   </header>
@@ -67,30 +74,41 @@
     <!-- HERO -->
     <section class="hero wrap" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">L'Aquila, Italy</p>
-        <h1>Azure &amp; Microsoft 365 security engineer.</h1>
-        <p class="lead">I have spent five years securing and running Microsoft 365 and Azure for enterprise tenants: Entra ID, Conditional Access, hybrid migrations and the automation behind them. I am now growing into DevOps with Terraform, Bicep and CI/CD, with an applied-mathematics background behind how I model and optimise.</p>
-        <div class="cta">
-          <a class="btn" href="#projects">View projects</a>
-          <a class="btn btn-ghost" href="assets/Abdoulie_Jallow_CV.pdf" download>Download CV</a>
+        <p class="eyebrow">L'Aquila, Italy · open to PhD positions and cloud roles</p>
+        <h1>Cloud engineer: Azure, Microsoft 365, edge AI and security.</h1>
+        <p class="lead">Five years running and securing Microsoft 365 and Azure for enterprise tenants, and an MSc thesis that measures when a small device should learn by itself or lean on the cloud. I build real systems, then measure whether they are worth their cost.</p>
+
+        <div class="doors">
+          <a class="door" href="#work">
+            <span class="door-kicker">Hiring?</span>
+            <strong>Engineering work</strong>
+            <span>Azure, Microsoft 365, hybrid identity and automation, with case studies, code and videos.</span>
+          </a>
+          <a class="door" href="/research.html">
+            <span class="door-kicker">Research?</span>
+            <strong>Research profile</strong>
+            <span>Energy-aware edge and cloud AI, measured on real hardware, and where I want to take it next.</span>
+          </a>
         </div>
+
         <ul class="social" aria-label="Profiles">
           <li><a href="https://www.linkedin.com/in/abdoulie-a-j-339ba4226" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/adibamba" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@CouldFixAAJ" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="mailto:adi13218005155@outlook.com">Email</a></li>
         </ul>
       </div>
 
       <aside class="card profile" aria-label="Profile summary">
-        <img src="assets/profile.jpg" alt="Portrait of Abdoulie A. Jallow" width="640" height="640">
+        <img src="/assets/profile.jpg" alt="Portrait of Abdoulie A. Jallow" width="640" height="640">
         <div class="readout">
-          <p class="readout-head"><span>identity.profile</span><span class="status"><i aria-hidden="true"></i>open to work</span></p>
+          <p class="readout-head"><span>identity.profile</span><span class="status"><i aria-hidden="true"></i>open to PhD &amp; roles</span></p>
           <dl>
-            <div><dt>role</dt><dd>Cloud Security Engineer</dd></div>
-            <div><dt>expert</dt><dd>Azure · Microsoft 365 · Entra ID</dd></div>
-            <div><dt>growing</dt><dd>DevOps · IaC · CI/CD</dd></div>
+            <div><dt>role</dt><dd>Cloud Engineer</dd></div>
+            <div><dt>core</dt><dd>Azure · Microsoft 365 · Entra ID</dd></div>
+            <div><dt>research</dt><dd>Edge AI · energy-aware learning</dd></div>
             <div><dt>focus</dt><dd>Security · Automation · Mathematics</dd></div>
-            <div><dt>location</dt><dd>L'Aquila, Italy</dd></div>
+            <div><dt>study</dt><dd>MSc, Univ. of L'Aquila (2027)</dd></div>
             <div><dt>languages</dt><dd>EN · ZH · IT</dd></div>
           </dl>
         </div>
@@ -99,18 +117,106 @@
 
     <!-- STATS -->
     <section class="wrap stats" aria-label="Highlights">
-      <div><strong>5+</strong><span>years supporting enterprise tenants</span></div>
-      <div><strong>50+</strong><span>organisations supported</span></div>
+      <div><strong>5+</strong><span>years running Microsoft 365 and Azure for enterprises</span></div>
+      <div><strong>50+</strong><span>enterprise tenants supported</span></div>
       <div><strong>15+</strong><span>zero-downtime Exchange and hybrid migrations</span></div>
-      <div><strong>35%</strong><span>faster identity provisioning through automation</span></div>
+      <div><strong>38&times;</strong><span>less energy learning on the device than via the cloud, measured</span></div>
+    </section>
+
+    <!-- FEATURED WORK -->
+    <section class="wrap section" id="work">
+      <h2>Featured work</h2>
+      <p class="section-note">Two flagship projects, each written up the same way: the problem, the architecture, the decisions, the results and what went wrong.</p>
+
+      <article class="card project featured">
+        <a class="feature-media" href="/work/edge-ai-thesis.html">
+          <img src="/assets/thesis_video.jpg" alt="Learn on the camera or in the cloud? Thesis overview" width="1280" height="720" loading="lazy">
+        </a>
+        <div class="feature-copy">
+          <p class="meta">2025 – 2027 · MSc thesis · Research</p>
+          <h3>Energy-aware edge AI: learn on the camera, or in the cloud?</h3>
+          <p>When a camera's scene changes, should it adapt locally with predictive coding or send the update to a backpropagation service on Azure? I built both ends and measured every learning step on a Raspberry Pi 5 with a USB power meter.</p>
+          <ul class="facts">
+            <li><strong>3.6 mJ</strong> per local step vs <strong>129–136 mJ</strong> through the cloud: up to 38&times; less</li>
+            <li>Same accuracy over 10 seeds (0.916 vs 0.918)</li>
+            <li>Label-free scene-change detector with AUROC 0.999–1.000</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li><li>Azure</li><li>Raspberry Pi 5</li></ul>
+          <p class="links"><a class="btn btn-small" href="/work/edge-ai-thesis.html">Read the case study</a> <a class="more" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">5-minute video<span class="sr"> (opens in new tab)</span></a> <a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">Code<span class="sr"> (opens in new tab)</span></a></p>
+        </div>
+      </article>
+
+      <article class="card project featured">
+        <a class="feature-media" href="/work/hybrid-identity-lab.html">
+          <img src="/assets/work/lab-card.jpg" alt="Hybrid identity lab: Active Directory to Microsoft 365 and Intune" width="1280" height="720" loading="lazy">
+        </a>
+        <div class="feature-copy">
+          <p class="meta">Dec 2026 – Present · Home lab · Engineering</p>
+          <h3>Hybrid identity lab: Active Directory to Microsoft 365 and Intune</h3>
+          <p>A small company keeps its on-prem Active Directory and moves to Microsoft 365. I built it end to end: AD from a CSV with PowerShell, Group Policy as code, Entra Connect sync, and PCs that enrol into Intune with no IT visit.</p>
+          <ul class="facts">
+            <li><strong>One identity</strong> and one password on-prem and in the cloud</li>
+            <li>Domain-joined PC to <strong>hybrid joined and Intune-managed</strong> through Group Policy alone</li>
+            <li>Silent Event 76 enrolment failure traced and fixed</li>
+          </ul>
+          <ul class="tags"><li>Active Directory</li><li>PowerShell</li><li>Group Policy</li><li>Entra Connect</li><li>Intune</li></ul>
+          <p class="links"><a class="btn btn-small" href="/work/hybrid-identity-lab.html">Read the case study</a> <a class="more" href="https://www.youtube.com/playlist?list=PLEMCOVrGtgT4" target="_blank" rel="noopener">4 episodes<span class="sr"> (opens in new tab)</span></a> <a class="more" href="https://github.com/adibamba/hybrid-identity-lab" target="_blank" rel="noopener">Code<span class="sr"> (opens in new tab)</span></a></p>
+        </div>
+      </article>
+
+      <h3 class="subhead">More projects</h3>
+      <div class="grid three">
+        <article class="card project">
+          <p class="meta">Nov 2025 – Present · Infrastructure as code</p>
+          <h3>Automated Secure Landing Zone</h3>
+          <p>Terraform baseline for Azure: Log Analytics, remote state, a deny-public-IP policy at subscription scope and a Python Azure Function that removes violations with a managed identity.</p>
+          <ul class="tags"><li>Terraform</li><li>Azure Policy</li><li>Functions</li></ul>
+          <a class="more" href="https://github.com/adibamba/Automated-Secure-Landing-Zone-IaC-Focus-" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="meta">Jan 2024 · Microsoft 365</p>
+          <h3>Exchange Online Archive Policy Case Study</h3>
+          <p>Sanitized case study of a retention archive policy that stopped moving mail, with the PowerShell diagnostics used from root cause to Product Group escalation.</p>
+          <ul class="tags"><li>PowerShell</li><li>Exchange Online</li></ul>
+          <a class="more" href="https://github.com/adibamba/ExchangeOnline-technical-support-report" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="meta">Mar 2024 · Infrastructure as code</p>
+          <h3>Azure VM Deployment with Bicep</h3>
+          <p>Bicep template that deploys a Windows Server VM with its virtual network, public IP and NIC, plus a one-command Azure CLI deployment script.</p>
+          <ul class="tags"><li>Bicep</li><li>Azure CLI</li></ul>
+          <a class="more" href="https://github.com/adibamba/-Azure-Virtual-Machine-Deployment-using-Bicep" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="meta">May – Jun 2024 · Machine learning</p>
+          <h3>Phishing Website Classification</h3>
+          <p>Decision Tree and Random Forest classifiers on the UCI Website Phishing dataset (1,353 sites), about 88% test accuracy, with a per-class error analysis.</p>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li></ul>
+          <a class="more" href="https://github.com/adibamba/phishing-classification" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="meta">Jun 2024 – Present · Security research, prototype</p>
+          <h3>Avionics Cybersecurity Simulation</h3>
+          <p>Early-stage Python sandbox that models DoS, man-in-the-middle, injection and replay attacks on an avionics network, config-driven, with 14 unit tests.</p>
+          <ul class="tags"><li>Python</li><li>Simulation</li></ul>
+          <a class="more" href="https://github.com/adibamba/avionics-cybersecurity-simulation" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="meta">Nov 2026 – Present · Company</p>
+          <h3>CloudFix Tech</h3>
+          <p>Troubleshooting guides, PowerShell diagnostics and a video series for Microsoft 365 and Azure administrators. Services launching in 2027.</p>
+          <ul class="tags"><li>Microsoft 365</li><li>Azure</li><li>YouTube</li></ul>
+          <a class="more" href="https://cloudfix.tech" target="_blank" rel="noopener">Visit cloudfix.tech<span class="sr"> (opens in new tab)</span></a>
+        </article>
+      </div>
     </section>
 
     <!-- ABOUT -->
     <section class="wrap section" id="about">
       <h2>About</h2>
       <div class="about">
-        <p>Five years in Microsoft Premier Support and cloud administration taught me how enterprise systems fail and how identity is attacked and defended: Exchange Online, Entra ID, Conditional Access, RBAC, disaster recovery and monitoring across more than 50 tenants. I am now building DevOps skills on top of that, with infrastructure as code, automated pipelines and security policy built into Azure deployments.</p>
-        <p>I am completing an MSc in Applied Mathematics and Computer Science at the University of L'Aquila (expected March 2027), after a BSc in Aeronautical Engineering. The mathematics adds optimisation, statistics and machine learning, which I use on security problems such as phishing detection and to reason about reliability.</p>
+        <p>Five years in Microsoft Premier Support and cloud administration taught me how enterprise systems fail and how identity is attacked and defended: Exchange Online, Entra ID, Conditional Access, RBAC, disaster recovery and monitoring across more than 50 tenants. I keep building on that with infrastructure as code and hands-on labs, filmed and published.</p>
+        <p>I am completing an MSc in Mathematical Engineering at the University of L'Aquila (expected March 2027), after a BEng in Aeronautical Engineering. My thesis asks a question I care about in both worlds: when is it worth letting a system adapt by itself, and what does it cost? I answer it by measuring, and I report it when an idea does not help.</p>
       </div>
     </section>
 
@@ -158,103 +264,33 @@
       </ol>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="wrap section" id="projects">
-      <h2>Projects</h2>
-      <p class="section-note">Selected work in infrastructure as code, Microsoft 365 automation and security. Each entry lists the date, what it does, the stack and the code.</p>
-      <div class="grid">
-        <article class="card project featured">
-          <a class="feature-media" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">
-            <img src="assets/thesis_video.jpg" alt="Watch the 5-minute thesis video: learn on the camera, or in the cloud?" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="feature-copy">
-            <p class="meta">2025 – Mar 2027 · MSc thesis · Featured</p>
-            <h3>Energy-aware edge AI: learn on the camera, or in the cloud?</h3>
-            <p>When a surveillance camera's scene changes, should it adapt locally with predictive coding or send the update to a backpropagation service on Azure? I built both ends, a Raspberry Pi 5 as the camera with a USB power meter, and a FastAPI server on an Azure VM, and measured the energy of every learning step.</p>
-            <ul class="facts">
-              <li><strong>3.6 mJ</strong> per local step vs <strong>129–136 mJ</strong> through the cloud: up to 38&times; cheaper</li>
-              <li>Local predictive coding matches backpropagation accuracy over 10 seeds (0.916 vs 0.918)</li>
-              <li>Label-free scene-damage detector with AUROC 0.999–1.000</li>
-            </ul>
-            <ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li><li>Azure</li><li>Raspberry Pi 5</li></ul>
-            <p class="links"><a class="more" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">Watch the 5-minute video on YouTube<span class="sr"> (opens in new tab)</span></a> &nbsp;·&nbsp; <a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">Code and results<span class="sr"> (opens in new tab)</span></a></p>
-          </div>
-        </article>
-        <article class="card project">
-          <p class="meta">Nov 2025 – Present · Infrastructure as code</p>
-          <h3>Automated Secure Landing Zone</h3>
-          <p>Terraform baseline for an Azure landing zone: Log Analytics, remote state, a deny-public-IP policy at subscription scope and a Python Azure Function that auto-remediates violations with a managed identity.</p>
-          <ul class="tags"><li>Terraform</li><li>Azure Policy</li><li>Azure Functions</li><li>Python</li></ul>
-          <a class="more" href="https://github.com/adibamba/Automated-Secure-Landing-Zone-IaC-Focus-" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">Mar 2024 · Infrastructure as code</p>
-          <h3>Azure VM Deployment with Bicep</h3>
-          <p>Bicep template that deploys a Windows Server VM with its virtual network, public IP and NIC, plus a one-command Azure CLI deployment script.</p>
-          <ul class="tags"><li>Azure</li><li>Bicep</li><li>Azure CLI</li></ul>
-          <a class="more" href="https://github.com/adibamba/-Azure-Virtual-Machine-Deployment-using-Bicep" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">Jan 2024 · Microsoft 365 automation</p>
-          <h3>Exchange Online Archive Policy Case Study</h3>
-          <p>Sanitized troubleshooting case study of a retention archive policy that stopped moving mail, with the PowerShell diagnostics used from root cause to Product Group escalation.</p>
-          <ul class="tags"><li>PowerShell</li><li>Microsoft 365</li><li>Exchange Online</li></ul>
-          <a class="more" href="https://github.com/adibamba/ExchangeOnline-technical-support-report" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">Nov 2023 – Present · Application security</p>
-          <h3>Secure Authentication with Node.js &amp; PostgreSQL</h3>
-          <p>Registration and login demo using Express, EJS and PostgreSQL, with bcrypt salted password hashing so credentials are never stored in plain text.</p>
-          <ul class="tags"><li>Node.js</li><li>PostgreSQL</li><li>Express</li><li>bcrypt</li></ul>
-          <a class="more" href="https://github.com/adibamba/Secure-Authentication-with-Node.js-PostgreSQL" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">May – Jun 2024 · Machine learning</p>
-          <h3>Phishing Website Classification</h3>
-          <p>Decision Tree and Random Forest classifiers on the UCI Website Phishing dataset (1,353 sites), reaching about 88% test accuracy with a per-class error analysis.</p>
-          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>Jupyter</li></ul>
-          <a class="more" href="https://github.com/adibamba/phishing-classification" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">Jun 2024 – Present · Security research, prototype</p>
-          <h3>Avionics Cybersecurity Simulation</h3>
-          <p>Early-stage Python sandbox that models DoS, man-in-the-middle, injection and replay attacks and basic defences on an avionics network, config-driven and covered by 14 unit tests.</p>
-          <ul class="tags"><li>Python</li><li>Simulation</li><li>Cybersecurity</li></ul>
-          <a class="more" href="https://github.com/adibamba/avionics-cybersecurity-simulation" target="_blank" rel="noopener">View on GitHub<span class="sr"> (opens in new tab)</span></a>
-        </article>
-        <article class="card project">
-          <p class="meta">Nov 2026 – Present · Company</p>
-          <h3>CloudFix Tech</h3>
-          <p>Technical troubleshooting guides and PowerShell diagnostic scripts for Microsoft 365 and Azure administrators. Services launching in 2027.</p>
-          <ul class="tags"><li>Microsoft 365</li><li>Azure</li><li>PowerShell</li></ul>
-          <a class="more" href="https://cloudfix.tech" target="_blank" rel="noopener">Visit cloudfix.tech<span class="sr"> (opens in new tab)</span></a>
-        </article>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section class="wrap section" id="skills">
       <h2>Skills</h2>
       <div class="skills">
         <div>
           <h3>Microsoft 365 &amp; identity</h3>
-          <p>Entra ID · Azure AD Connect · ADFS · Exchange Online · SharePoint · Teams · Conditional Access · RBAC · PIM · MFA/SSO · OAuth</p>
+          <p>Entra ID · Azure AD Connect / Entra Connect · ADFS · Exchange Online · SharePoint · Teams · Conditional Access · RBAC · PIM · MFA/SSO</p>
         </div>
         <div>
           <h3>Azure &amp; security</h3>
-          <p>Azure (VMs, VNets, NSGs, App Services) · Azure Sentinel · Azure Monitor · Log Analytics · KQL · Key Vault · Purview/AIP · Azure CLI · Windows Server · Linux · TCP/IP · VPN</p>
+          <p>Azure (VMs, VNets, NSGs, App Services) · Microsoft Sentinel · Azure Monitor · Log Analytics · KQL · Key Vault · Purview/AIP · Azure CLI · Windows Server · Linux · TCP/IP · VPN</p>
         </div>
         <div>
-          <h3>Automation &amp; scripting</h3>
-          <p>PowerShell · Python · Bash</p>
+          <h3>Hybrid identity &amp; endpoints (lab)</h3>
+          <p>Active Directory · Group Policy · Hybrid Microsoft Entra join · Intune enrolment · dynamic device groups</p>
         </div>
         <div>
-          <h3>DevOps (developing)</h3>
-          <p>Terraform · Bicep · GitHub Actions · Git · CI/CD principles</p>
+          <h3>Automation &amp; infrastructure as code</h3>
+          <p>PowerShell · Python · Bash · Terraform · Bicep · Git · GitHub Actions (developing)</p>
+        </div>
+        <div>
+          <h3>Edge AI &amp; research methods</h3>
+          <p>Python · numpy · YOLOv8 · FastAPI · Raspberry Pi · energy measurement · experiment design · statistics</p>
         </div>
         <div>
           <h3>Mathematics &amp; data</h3>
-          <p>Optimisation · Statistics · Python · Pandas · Scikit-learn · Matplotlib · Azure ML · MATLAB · SQL</p>
+          <p>Optimisation · Statistics · Pandas · Scikit-learn · Matplotlib · MATLAB · SQL</p>
         </div>
       </div>
     </section>
@@ -265,17 +301,17 @@
       <div class="grid three">
         <article class="card plain">
           <p class="meta">2024 – Mar 2027 (expected)</p>
-          <h3>MSc, Mathematical Engineering (Applied Mathematics &amp; Computer Science)</h3>
-          <p>University of L'Aquila, Italy</p>
+          <h3>MSc, Mathematical Engineering</h3>
+          <p>University of L'Aquila, Italy. Thesis on energy-aware learning for edge vision.</p>
         </article>
         <article class="card plain">
           <p class="meta">2017 – 2021</p>
-          <h3>BSc, Aeronautical Engineering</h3>
+          <h3>BEng, Aeronautical Engineering</h3>
           <p>Nanjing University of Aeronautics &amp; Astronautics, China</p>
         </article>
         <article class="card plain">
           <p class="meta">Exam planned January 2027</p>
-          <h3>AZ-104 Azure Administrator Associate</h3>
+          <h3>AZ-104 Azure Administrator</h3>
           <p>Microsoft</p>
         </article>
       </div>
@@ -284,11 +320,12 @@
     <!-- CONTACT -->
     <section class="wrap section contact" id="contact">
       <h2>Contact</h2>
-      <p class="lead">Open to Azure, Microsoft 365, cloud security and DevOps engineering roles. The quickest way to reach me is email or LinkedIn.</p>
+      <p class="lead">Open to PhD positions starting in 2027, and to cloud engineering roles in Azure, Microsoft 365 and security. The quickest way to reach me is email or LinkedIn.</p>
       <div class="cta">
         <a class="btn" href="mailto:adi13218005155@outlook.com">adi13218005155@outlook.com</a>
+        <a class="btn btn-ghost" href="/assets/Abdoulie_Jallow_CV.pdf" download>CV (industry)</a>
+        <a class="btn btn-ghost" href="/assets/Abdoulie_Jallow_Academic_CV.pdf" download>CV (academic)</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdoulie-a-j-339ba4226" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/adibamba" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
@@ -299,6 +336,6 @@
     </div>
   </footer>
 
-  <script src="assets/main.js" defer></script>
+  <script src="/assets/main.js" defer></script>
 </body>
 </html>
