@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy-aware edge AI: learn on the camera or in the cloud? | Abdoulie A. Jallow</title>
+  <meta name="description" content="MSc thesis case study: predictive coding on a Raspberry Pi 5 versus backpropagation on Azure. 3.6 mJ per local learning step against 129–136 mJ through the cloud, measured with a USB power meter.">
+  <link rel="canonical" href="https://aajallow.live/work/edge-ai-thesis.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0E1A2B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Learn on the camera or in the cloud? Energy-aware edge AI, measured">
+  <meta property="og:description" content="3.6 mJ per local learning step vs 129–136 mJ through the cloud, at the same accuracy. MSc thesis by Abdoulie A. Jallow.">
+  <meta property="og:url" content="https://aajallow.live/work/edge-ai-thesis.html">
+  <meta property="og:image" content="https://aajallow.live/assets/thesis_video.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXLK780G28"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SXLK780G28');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Abdoulie A. Jallow, home">Abdoulie A. Jallow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/research.html">Research</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#contact">Contact</a>
+        <a class="btn btn-small" href="/assets/Abdoulie_Jallow_Academic_CV.pdf" download>Academic CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-hero">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / MSc thesis</p>
+      <p class="eyebrow">MSc thesis · University of L'Aquila · 2025 – 2027</p>
+      <h1>Learn on the camera, or in the cloud?</h1>
+      <p class="lead">A surveillance camera loses accuracy when the scene changes. It can fix itself by learning on the device with predictive coding (PC), or by sending the update to a cloud service that learns with backpropagation (BP). I built both paths and a controller that chooses between them, then measured the real energy on a Raspberry Pi 5 and an Azure VM.</p>
+      <div class="tldr" aria-label="Key results">
+        <div><strong>3.6 mJ</strong><span>per learning step on the camera (measured)</span></div>
+        <div><strong>129–136 mJ</strong><span>for the same step through the cloud: up to 38&times; more</span></div>
+        <div><strong>0.916 vs 0.918</strong><span>PC vs BP accuracy over 10 seeds: no significant difference</span></div>
+      </div>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#wrong">What went wrong</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#links">Video &amp; code</a></li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="problem">
+      <h2>The problem</h2>
+      <div class="prose">
+        <p>Cities and companies run many cameras whose detectors were trained once. When lighting, weather, blur or occlusion change the scene, accuracy drops. Adapting costs something either way: learning on the device uses energy on a small processor; sending data to the cloud costs bandwidth, radio energy and time.</p>
+        <p><strong>The question:</strong> when should a camera adapt, and should it learn locally or ask the cloud, to stay accurate for the least energy? Little published work measures the energy of PC against BP updates on a small edge CPU, or uses a free-energy signal to choose the learning rule.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Research question</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>RQ1. Is free energy a valid signal that the model is degrading?</td><td>Per photo, no (AUROC ≈ 0.6). Over a window of 40 photos, yes: AUROC 0.999–1.000 at moderate and high severity.</td></tr>
+            <tr><td>RQ2. When is a PC update cheaper than a BP update?</td><td>Against <strong>cloud</strong> BP, PC is cheaper (break-even ρ* ≈ 16; the Pi measures ρ ≈ 56–59). Against <strong>on-device</strong> BP it is not (3.6 vs 1.07 mJ).</td></tr>
+            <tr><td>RQ3. Does the controller beat a blind switcher?</td><td>Yes where PC lags BP (MNIST: +1.7 to +2.7 points at the same cloud share). No difference where PC already matches BP (person task).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section" id="architecture">
+      <h2>Architecture</h2>
+      <div class="flow" role="img" aria-label="Camera frame goes through a frozen YOLOv8n backbone to 256-d features. A controller sends each update either to the edge (Raspberry Pi 5, learns with predictive coding) or to the cloud (Azure VM, learns with backpropagation).">
+        <div class="flow-row">
+          <div class="node">Camera frame</div><span class="arrow" aria-hidden="true">&rarr;</span>
+          <div class="node">YOLOv8n backbone<small>frozen</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+          <div class="node">256-d features</div><span class="arrow" aria-hidden="true">&rarr;</span>
+          <div class="node node-accent">Controller<small>label-free trigger picks where each update runs</small></div>
+        </div>
+        <div class="flow-split">
+          <div class="node node-edge"><span class="tag">EDGE</span>Raspberry Pi 5<small>256-64-2 head learns with predictive coding · USB power meter on the supply</small><b>3.6 mJ / step</b></div>
+          <div class="node node-cloud"><span class="tag">CLOUD</span>Azure VM, 1 vCPU<small>FastAPI service, same head learns with backpropagation · 78 ms round trip</small><b>129–136 mJ / step for the camera</b></div>
+        </div>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Edge:</strong> Raspberry Pi 5 with active cooling, measured with a FNIRSI FNB58 USB-C power meter.</li>
+          <li><strong>Cloud:</strong> a FastAPI BP service on an Azure Standard_DS1_v2 VM. The same code runs locally and on Azure, with identical learning curves.</li>
+          <li><strong>Data:</strong> a person-present task on 2,000 balanced COCO val2017 photos with a damage generator (noise, blur, darkness, fog), plus MNIST.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="decisions">
+      <h2>Key decisions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Decision</th><th>Chosen</th><th>Instead of</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>What learns</td><td>Small head on a frozen YOLOv8n backbone</td><td>Retraining the detector</td><td>Fits the Pi and isolates the learning-rule question</td></tr>
+            <tr><td>Implementation</td><td>PC and BP in the same numpy code</td><td>PyTorch for BP only</td><td>A fair comparison; BP checked against finite differences and PyTorch</td></tr>
+            <tr><td>Cloud</td><td>1-vCPU Azure VM, FastAPI</td><td>GPU cloud</td><td>Realistic and low-cost; the head is too small to use a GPU</td></tr>
+            <tr><td>Energy</td><td>Measured with a USB power meter</td><td>Assumed constants</td><td>Early assumption-based "savings" were not trustworthy</td></tr>
+            <tr><td>Trigger</td><td>Window mean-shift test</td><td>Per-photo free energy</td><td>The per-photo signal failed; the window test worked</td></tr>
+            <tr><td>Integrity</td><td>Pre-fixed settings marked, negative results kept</td><td>Best runs only</td><td>Claims that hold up</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:0.75rem"><a href="https://github.com/adibamba/adaptive-edge-vision-thesis/blob/main/docs/DECISIONS.md" target="_blank" rel="noopener">All eight decision records</a></p>
+    </section>
+
+    <section class="wrap section" id="results">
+      <h2>Results</h2>
+      <figure>
+        <img src="/assets/work/energy-per-step.png" alt="Bar chart, log scale: one local PC step costs 3.6 mJ; a cloud BP step costs the camera 129 mJ on Ethernet and 136 mJ on Wi-Fi, and about 560 mJ for the whole system as built." width="1600" height="800" loading="lazy">
+        <figcaption>Energy of one learning step (8 photos). The right-hand pairs are measured on the Pi; the others use published network values. Log scale.</figcaption>
+      </figure>
+      <div class="prose">
+        <ul>
+          <li><strong>Accuracy:</strong> PC 91.6 ± 0.9 %, BP 91.8 ± 0.8 % over 10 seeds (p = 0.58).</li>
+          <li><strong>Energy on the Pi:</strong> PC 3.6 mJ, on-device BP 1.07 mJ, cloud BP 129–136 mJ per step; 6 runs agree within 6 %.</li>
+          <li><strong>Latency:</strong> 78 ms round trip to Azure and 307–319 ms per cloud step, against 33 ms per frame at 30 fps.</li>
+          <li><strong>City scale:</strong> 1,000 cameras learning locally use about 56 J per camera per day, against about 1.3 kJ for a rented cloud share.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="/assets/work/rq1-trigger-signals.png" alt="AUROC of seven label-free signals over a 40-photo window, for blur, dark, fog and noise at severities 1, 3 and 5. The feature mean-shift test stays near 1.0 at severities 3 and 5; PC free energy stays low." width="2400" height="570" loading="lazy">
+        <figcaption>RQ1: seven label-free signals over a 40-photo window. The mean-shift test of the YOLO feature (brown) detects every damage type at severities 3 and 5.</figcaption>
+      </figure>
+      <div class="callout"><p><strong>Conclusion:</strong> learn on the camera by default, and call the cloud only when local accuracy is not enough, preferably in batches.</p></div>
+    </section>
+
+    <section class="wrap section" id="wrong">
+      <h2>What went wrong, and what I changed</h2>
+      <div class="cards">
+        <article class="card"><p class="num">01</p><h3>Early "savings" were not real</h3><p>Two prototypes reported 33–48.5 % savings from assumed energy constants. I discarded them and measured on real hardware.</p></article>
+        <article class="card"><p class="num">02</p><h3>The first measurements were unreliable</h3><p>The first Pi runs showed under-voltage from a thin cable. I kept them as a pilot only and repeated the measurements with clean power.</p></article>
+        <article class="card"><p class="num">03</p><h3>The obvious trigger failed</h3><p>Per-photo free energy scored AUROC ≈ 0.6: dark and fog photos looked <em>more</em> typical. A window-level test reached 0.999–1.000.</p></article>
+      </div>
+      <div class="prose"><p>I also report a negative result openly: the switching controller only pays off when local learning is clearly less accurate. Where PC matches BP, always learning locally is cheapest.</p></div>
+    </section>
+
+    <section class="wrap section" id="limits">
+      <h2>Limits and next steps</h2>
+      <div class="prose">
+        <ul>
+          <li>Edge energy is measured on one device; internet and cloud-CPU energy are modelled with published values.</li>
+          <li>Scene damage is synthetic; real degraded video may shift the features differently.</li>
+          <li>Labels come from a simulated cloud teacher; a real large detector's labels are not tested yet.</li>
+        </ul>
+        <p>The same question, when a resource-limited system should adapt by itself and when it should rely on a plan or a remote helper, is what I want to study next. See my <a href="/research.html">research profile</a>.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="links">
+      <h2>Video &amp; code</h2>
+      <div class="pair">
+        <a class="feature-media" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener"><img src="/assets/thesis_video.jpg" alt="Watch the 5-minute narrated thesis video on YouTube" width="1280" height="720" loading="lazy"></a>
+        <div class="prose">
+          <p>A 5-minute narrated walk-through: the idea, the Raspberry Pi set-up and power meter, the Azure benchmark, the answers to the three research questions and a 1,000-camera city model.</p>
+          <p class="links"><a class="btn btn-small" href="https://youtu.be/p5i9g0xHkQ0" target="_blank" rel="noopener">Watch on YouTube</a> <a class="more" href="https://github.com/adibamba/adaptive-edge-vision-thesis" target="_blank" rel="noopener">Code, data and results</a></p>
+          <p class="meta">Python · numpy · YOLOv8 · FastAPI · Azure · Raspberry Pi 5</p>
+        </div>
+      </div>
+      <div class="next"><a href="/#work">&larr; All work</a><a href="/work/hybrid-identity-lab.html">Next: Hybrid identity lab &rarr;</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>&copy; <span id="year">2026</span> Abdoulie A. Jallow · L'Aquila, Italy</p></div></footer>
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

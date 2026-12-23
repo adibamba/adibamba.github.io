@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid identity lab: Active Directory to Microsoft 365 and Intune | Abdoulie A. Jallow</title>
+  <meta name="description" content="Case study: on-prem Active Directory automated with PowerShell, Group Policy as code, Entra Connect sync and zero-touch Intune enrolment of domain-joined PCs. Built, filmed and documented.">
+  <link rel="canonical" href="https://aajallow.live/work/hybrid-identity-lab.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0E1A2B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hybrid identity lab: Active Directory to Microsoft 365 and Intune">
+  <meta property="og:description" content="One identity on-prem and in the cloud, and domain-joined PCs that enrol into Intune with no IT visit. Built and filmed end to end.">
+  <meta property="og:url" content="https://aajallow.live/work/hybrid-identity-lab.html">
+  <meta property="og:image" content="https://aajallow.live/assets/work/lab-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXLK780G28"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SXLK780G28');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Abdoulie A. Jallow, home">Abdoulie A. Jallow</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/research.html">Research</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#contact">Contact</a>
+        <a class="btn btn-small" href="/assets/Abdoulie_Jallow_CV.pdf" download>Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-hero">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / Hybrid identity lab</p>
+      <p class="eyebrow">Home lab · Dec 2026 – Present · 4 episodes on YouTube</p>
+      <h1>Hybrid identity lab: Active Directory to Microsoft 365 and Intune</h1>
+      <p class="lead">A small company runs on-premises Active Directory and wants Microsoft 365 and modern device management without rebuilding its identity. I built that end to end, filmed every step and published the scripts. This is a lab with a fictional company and fictional users, not client work.</p>
+      <div class="tldr" aria-label="Key results">
+        <div><strong>1 identity</strong><span>and one password per user, on-prem and in Microsoft 365</span></div>
+        <div><strong>0 touches</strong><span>a domain-joined PC became hybrid joined and Intune-managed through Group Policy</span></div>
+        <div><strong>4 scripts</strong><span>safe to rerun, plus notes and a video for every step</span></div>
+      </div>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#wrong">What went wrong</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+        <li><a href="#production">Production gaps</a></li>
+        <li><a href="#links">Videos &amp; code</a></li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="problem">
+      <h2>The business problem</h2>
+      <p class="section-note">Scenario: CloudFix Tech, a fictional 12-person company (Finance, HR, IT, Sales), moving to Microsoft 365 Business Premium.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pain today</th><th>What it costs</th><th>What the lab delivers</th></tr></thead>
+          <tbody>
+            <tr><td>Users and groups created by hand</td><td>Slow onboarding, inconsistent permissions</td><td>Users, OUs and groups created from a CSV by script</td></tr>
+            <tr><td>Settings configured PC by PC</td><td>Drift, no security baseline</td><td>Group Policy for restrictions, a baseline and drive maps, partly as code</td></tr>
+            <tr><td>Separate cloud accounts</td><td>Two passwords, duplicate admin work</td><td>Entra Connect with password hash sync</td></tr>
+            <tr><td>New PCs set up manually</td><td>IT time per device, no central view</td><td>Hybrid join and Intune auto-enrolment through one GPO</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section" id="architecture">
+      <h2>Architecture</h2>
+      <figure>
+        <img src="/assets/work/lab-architecture.png" alt="Lab diagram: a firewall, an ECorp network with a Windows Server 2025 domain controller and a Windows 11 client, a separate Kali attack LAN, and Entra Connect Sync to Microsoft Entra ID, Microsoft 365 and Intune." width="1800" height="1010" loading="lazy">
+        <figcaption>VirtualBox on one desktop PC, connected to a Microsoft 365 tenant.</figcaption>
+      </figure>
+      <div class="prose">
+        <ul>
+          <li><strong>Identity flow:</strong> AD users in the company OUs → Entra Connect (password hash sync, OU filtering, verified sign-in suffix) → Entra ID → licence through a group.</li>
+          <li><strong>Device flow:</strong> a PC in the Workstations OU reads the service connection point → registers and gets a certificate → Entra Connect syncs it → hybrid joined → the enrolment GPO enrols it into Intune → it joins a dynamic device group.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="decisions">
+      <h2>Key decisions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Decision</th><th>Chosen</th><th>Instead of</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Identity model</td><td>Hybrid: keep AD, sync to Entra ID</td><td>Cloud-only rebuild</td><td>The company already depends on AD; no migration day</td></tr>
+            <tr><td>Sign-in</td><td>Password hash sync</td><td>Pass-through auth, federation</td><td>Simplest; cloud sign-in survives an on-prem outage</td></tr>
+            <tr><td>Sync scope</td><td>Company OUs only</td><td>Whole domain</td><td>Admin and service accounts never reach the cloud</td></tr>
+            <tr><td>Device join</td><td>Hybrid Microsoft Entra join</td><td>Rebuild PCs as Entra joined</td><td>Existing PCs keep Group Policy and file shares</td></tr>
+            <tr><td>Enrolment</td><td>GPO auto-enrolment, user credential</td><td>Manual enrolment</td><td>Zero touch for PCs that already exist</td></tr>
+            <tr><td>Permissions</td><td>AGDLP groups</td><td>Rights on user accounts</td><td>A joiner or leaver is one group change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:0.75rem"><a href="https://github.com/adibamba/hybrid-identity-lab/blob/main/docs/decisions.md" target="_blank" rel="noopener">All nine decision records</a></p>
+    </section>
+
+    <section class="wrap section" id="proof">
+      <h2>Proof it works</h2>
+      <div class="pair">
+        <figure><img src="/assets/work/ep4-before.jpg" width="1280" height="720" alt="dsregcmd /status before: AzureAdJoined NO, DomainJoined YES" loading="lazy"><figcaption>Before: domain joined only (AzureAdJoined NO)</figcaption></figure>
+        <figure><img src="/assets/work/ep4-after.jpg" width="1280" height="720" alt="dsregcmd /status after: AzureAdJoined YES" loading="lazy"><figcaption>After: hybrid joined (AzureAdJoined YES)</figcaption></figure>
+      </div>
+      <div class="pair" style="margin-top:1rem">
+        <figure><img src="/assets/work/ep4-intune-devices.jpg" width="1280" height="720" alt="Intune Windows devices list showing CFX-WS-001 managed by Intune, ownership Corporate" loading="lazy"><figcaption>The PC in Intune, managed and corporate-owned</figcaption></figure>
+        <figure><img src="/assets/work/ep4-dynamic-group.jpg" width="1280" height="720" alt="Dynamic device group Hybrid-Joined-Devices with CFX-WS-001 as a member" loading="lazy"><figcaption>It joins the dynamic group Hybrid-Joined-Devices by itself</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="wrong">
+      <h2>What went wrong, and how I fixed it</h2>
+      <div class="callout"><p><strong>Intune enrolment failed silently (Event 76).</strong> The GPO applied, but nothing enrolled, and the device log said "not joined". I checked the chain link by link: licence, MDM user scope, GPO, join. The service connection point did not exist, so the PC could never hybrid join. I configured it in Entra Connect, confirmed the computer certificate, ran a delta sync, and the PC enrolled.</p></div>
+      <div class="cards">
+        <article class="card"><p class="num">01</p><h3>Broken OU paths</h3><p>A single PowerShell result is not an array, which produced <code>OU=_CloudFixDC=cloud,DC=lab</code>. Wrapping it in <code>@( )</code> fixed it.</p></article>
+        <article class="card"><p class="num">02</p><h3>Scripts that failed on rerun</h3><p>An empty variable after <code>New-GPO</code> on an existing GPO. The script now reuses what already exists.</p></article>
+        <article class="card"><p class="num">03</p><h3>Broken trust after a rename</h3><p>The PC was renamed without domain credentials. Fixed with <code>Rename-Computer -DomainCredential</code>.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="deploy">
+      <h2>How to deploy</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Run or configure</th><th>Verify</th></tr></thead>
+          <tbody>
+            <tr><td>1. OUs</td><td><code>01-New-CloudFixOUs.ps1</code></td><td>OU tree in ADUC</td></tr>
+            <tr><td>2. Users and groups</td><td><code>02-New-CloudFixUsers.ps1</code> (CSV)</td><td>12 users, AGDLP groups</td></tr>
+            <tr><td>3. Group Policy</td><td><code>03-New-CloudFixGPOs.ps1</code> plus by-hand GPOs</td><td><code>gpresult /r</code></td></tr>
+            <tr><td>4. Hybrid identity</td><td>Entra Connect wizard</td><td>On-premises sync enabled: Yes</td></tr>
+            <tr><td>5. Hybrid join</td><td>Entra Connect device options (SCP)</td><td><code>dsregcmd /status</code></td></tr>
+            <tr><td>6. Intune</td><td>Licence group, MDM scope, <code>04-New-IntuneAutoEnrollGPO.ps1</code></td><td>Device in Intune</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section" id="production">
+      <h2>What production would need</h2>
+      <div class="prose">
+        <ul>
+          <li>At least two domain controllers, with Entra Connect and the certification authority on their own Tier 0 servers.</li>
+          <li>MFA and Conditional Access, tiered admin accounts and Windows LAPS.</li>
+          <li>An assigned compliance policy (BitLocker, firewall, antivirus) for the hybrid-joined devices.</li>
+          <li>Backup and monitoring for the domain controllers and the sync server.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="links">
+      <h2>Videos &amp; code</h2>
+      <div class="pair">
+        <a class="feature-media" href="https://www.youtube.com/playlist?list=PLEMCOVrGtgT4" target="_blank" rel="noopener"><img src="/assets/work/lab-card.jpg" alt="Watch the CloudFix Hybrid Identity Lab playlist on YouTube" width="1280" height="720" loading="lazy"></a>
+        <div class="prose">
+          <ol>
+            <li><a href="https://youtu.be/VkaX9p2e6pM" target="_blank" rel="noopener">Building a company in Active Directory with PowerShell</a></li>
+            <li><a href="https://youtu.be/fRtsKhVxXOs" target="_blank" rel="noopener">Group Policy by hand and as code</a></li>
+            <li><a href="https://youtu.be/mX-y1OzuhWI" target="_blank" rel="noopener">Connecting on-prem Active Directory to Microsoft 365</a></li>
+            <li><a href="https://youtu.be/vUukGr9xGBE" target="_blank" rel="noopener">Hybrid join and Intune enrolment through Group Policy</a></li>
+          </ol>
+          <p class="links"><a class="btn btn-small" href="https://www.youtube.com/playlist?list=PLEMCOVrGtgT4" target="_blank" rel="noopener">Watch the series</a> <a class="more" href="https://github.com/adibamba/hybrid-identity-lab" target="_blank" rel="noopener">Scripts and notes</a></p>
+          <p class="meta">Active Directory · PowerShell · Group Policy · Entra Connect · Intune</p>
+        </div>
+      </div>
+      <div class="next"><a href="/work/edge-ai-thesis.html">&larr; MSc thesis</a><a href="/#work">All work &rarr;</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>&copy; <span id="year">2026</span> Abdoulie A. Jallow · L'Aquila, Italy</p></div></footer>
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>
